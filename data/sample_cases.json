@@ -1,0 +1,982 @@
+{
+  "article_id": "TRD-01884",
+  "article_key": "el-06-season-la38-11d-safety-margin-4-cases",
+  "content_type": "data_trend_report",
+  "domain": "EL",
+  "sub_category": "EL-06",
+  "report_url": "https://www.supercalculator.top/insights/el-06-season-la38-11d-safety-margin-4-cases",
+  "calculators": [
+    {
+      "id": "EL-5389",
+      "slug": "e2-low_voltage_apparatus-05-074--el-5389",
+      "url": "https://www.supercalculator.top/calc/e2-low_voltage_apparatus-05-074--el-5389",
+      "standard_ref": "EXT2-GBT140485",
+      "title_en": "GB/T 14048.5 Control Circuit Devices & Pushbutton Pilot Light Specification Check — LA38-11D 24 V Illuminated Pushbutton (IP40/IP65)",
+      "title_zh": "GB/T 14048.5 控制电路电器与按钮指示灯规格核算 · LA38-11D 带灯按钮 24V（IP40/IP65）",
+      "source_file": "src/e2-low_voltage_apparatus-05-074--el-5389.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "operating_voltage",
+            "type": "number",
+            "default_value": 24,
+            "min": 5,
+            "max": 1000,
+            "step": 1,
+            "default_unit": "V",
+            "allowed_units": [
+              "V",
+              "kV",
+              "mV"
+            ],
+            "unit_factors_to_si": {
+              "V": 1,
+              "kV": 1000,
+              "mV": 0.001
+            }
+          },
+          {
+            "key": "rated_operational_current",
+            "type": "number",
+            "default_value": 3,
+            "min": 0.01,
+            "max": 100,
+            "step": 0.01,
+            "default_unit": "A",
+            "allowed_units": [
+              "A",
+              "mA",
+              "kA"
+            ],
+            "unit_factors_to_si": {
+              "A": 1,
+              "mA": 0.001,
+              "kA": 1000
+            }
+          },
+          {
+            "key": "rated_thermal_current",
+            "type": "number",
+            "default_value": 10,
+            "min": 0.1,
+            "max": 200,
+            "step": 0.1,
+            "default_unit": "A",
+            "allowed_units": [
+              "A",
+              "mA"
+            ],
+            "unit_factors_to_si": {
+              "A": 1,
+              "mA": 0.001
+            }
+          },
+          {
+            "key": "load_current",
+            "type": "number",
+            "default_value": 0.8,
+            "min": 0,
+            "max": 50,
+            "step": 0.01,
+            "default_unit": "A",
+            "allowed_units": [
+              "A",
+              "mA"
+            ],
+            "unit_factors_to_si": {
+              "A": 1,
+              "mA": 0.001
+            }
+          },
+          {
+            "key": "lamp_power",
+            "type": "number",
+            "default_value": 1.2,
+            "min": 0,
+            "max": 20,
+            "step": 0.01,
+            "default_unit": "W",
+            "allowed_units": [
+              "W",
+              "mW",
+              "kW"
+            ],
+            "unit_factors_to_si": {
+              "W": 1,
+              "mW": 0.001,
+              "kW": 1000
+            }
+          },
+          {
+            "key": "lamp_voltage",
+            "type": "number",
+            "default_value": 24,
+            "min": 1,
+            "max": 500,
+            "step": 1,
+            "default_unit": "V",
+            "allowed_units": [
+              "V",
+              "mV"
+            ],
+            "unit_factors_to_si": {
+              "V": 1,
+              "mV": 0.001
+            }
+          },
+          {
+            "key": "lamp_count",
+            "type": "number",
+            "default_value": 1,
+            "min": 0,
+            "max": 16,
+            "step": 1,
+            "default_unit": "1",
+            "allowed_units": [
+              "1"
+            ],
+            "unit_factors_to_si": {
+              "1": 1
+            }
+          },
+          {
+            "key": "contact_resistance",
+            "type": "number",
+            "default_value": 50,
+            "min": 0.1,
+            "max": 1000,
+            "step": 0.1,
+            "default_unit": "mΩ",
+            "allowed_units": [
+              "mΩ",
+              "Ω",
+              "kΩ"
+            ],
+            "unit_factors_to_si": {
+              "mΩ": 1,
+              "Ω": 1000,
+              "kΩ": 1000000
+            }
+          },
+          {
+            "key": "conductor_cross_section",
+            "type": "number",
+            "default_value": 1,
+            "min": 0.1,
+            "max": 50,
+            "step": 0.01,
+            "default_unit": "mm²",
+            "allowed_units": [
+              "mm²",
+              "cm²",
+              "in²"
+            ],
+            "unit_factors_to_si": {
+              "mm²": 1,
+              "cm²": 100,
+              "in²": 645.16
+            }
+          },
+          {
+            "key": "conductor_length",
+            "type": "number",
+            "default_value": 20,
+            "min": 0.1,
+            "max": 500,
+            "step": 0.1,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "ft",
+              "mm",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "ft": 0.3048,
+              "mm": 0.001,
+              "in": 0.0254
+            }
+          },
+          {
+            "key": "ambient_temperature",
+            "type": "number",
+            "default_value": 40,
+            "min": -25,
+            "max": 80,
+            "step": 0.5,
+            "default_unit": "°C",
+            "allowed_units": [
+              "°C"
+            ],
+            "unit_factors_to_si": {
+              "°C": 1
+            }
+          },
+          {
+            "key": "rated_electrical_life",
+            "type": "number",
+            "default_value": 100,
+            "min": 1,
+            "max": 1000,
+            "step": 1,
+            "default_unit": "万次",
+            "allowed_units": [
+              "万次",
+              "次"
+            ],
+            "unit_factors_to_si": {
+              "万次": 1,
+              "次": 0.0001
+            }
+          },
+          {
+            "key": "required_operations",
+            "type": "number",
+            "default_value": 60,
+            "min": 0.1,
+            "max": 1000,
+            "step": 0.1,
+            "default_unit": "万次",
+            "allowed_units": [
+              "万次",
+              "次"
+            ],
+            "unit_factors_to_si": {
+              "万次": 1,
+              "次": 0.0001
+            }
+          },
+          {
+            "key": "operation_frequency",
+            "type": "number",
+            "default_value": 300,
+            "min": 1,
+            "max": 3000,
+            "step": 1,
+            "default_unit": "次/h",
+            "allowed_units": [
+              "次/h"
+            ],
+            "unit_factors_to_si": {
+              "次/h": 1
+            }
+          },
+          {
+            "key": "ip_rating",
+            "type": "select",
+            "default_value": "IP65",
+            "default_unit": "",
+            "allowed_units": [],
+            "unit_factors_to_si": {},
+            "options": [
+              {
+                "value": "IP40",
+                "label_zh": "IP40 防≥1mm固体·无防水",
+                "label_en": "IP40 solids >=1mm, no water protection"
+              },
+              {
+                "value": "IP54",
+                "label_zh": "IP54 防尘·防溅水",
+                "label_en": "IP54 dust protected, splash proof"
+              },
+              {
+                "value": "IP65",
+                "label_zh": "IP65 尘密·防喷水",
+                "label_en": "IP65 dust tight, jet proof"
+              },
+              {
+                "value": "IP67",
+                "label_zh": "IP67 尘密·短时浸水",
+                "label_en": "IP67 dust tight, temporary immersion"
+              }
+            ]
+          },
+          {
+            "key": "utilization_category",
+            "type": "select",
+            "default_value": "AC-15",
+            "default_unit": "",
+            "allowed_units": [],
+            "unit_factors_to_si": {},
+            "options": [
+              {
+                "value": "AC-15",
+                "label_zh": "AC-15 交流电磁负载(控制线圈)",
+                "label_en": "AC-15 AC electromagnetic load (control coils)"
+              },
+              {
+                "value": "AC-14",
+                "label_zh": "AC-14 交流小容量阻性负载",
+                "label_en": "AC-14 AC small resistive load"
+              },
+              {
+                "value": "DC-13",
+                "label_zh": "DC-13 直流电磁负载",
+                "label_en": "DC-13 DC electromagnetic load"
+              },
+              {
+                "value": "DC-12",
+                "label_zh": "DC-12 直流阻性/半导体负载",
+                "label_en": "DC-12 DC resistive / solid-state load"
+              }
+            ]
+          },
+          {
+            "key": "environment_class",
+            "type": "select",
+            "default_value": "dry_indoor",
+            "default_unit": "",
+            "allowed_units": [],
+            "unit_factors_to_si": {},
+            "options": [
+              {
+                "value": "dry_indoor",
+                "label_zh": "干燥室内(控制柜内)",
+                "label_en": "Dry indoor (inside control cabinet)"
+              },
+              {
+                "value": "dusty",
+                "label_zh": "多尘车间",
+                "label_en": "Dusty workshop"
+              },
+              {
+                "value": "wet",
+                "label_zh": "潮湿/冲洗环境",
+                "label_en": "Wet / washdown environment"
+              },
+              {
+                "value": "corrosive",
+                "label_zh": "腐蚀性气氛或户外",
+                "label_en": "Corrosive atmosphere / outdoor"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "lamp_current_a",
+            "unit": "A",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "total_load_current_a",
+            "unit": "A",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "current_load_factor",
+            "unit": "1",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "contact_power_w",
+            "unit": "W",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "terminal_temp_rise_k",
+            "unit": "K",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "terminal_temperature_c",
+            "unit": "°C",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "voltage_drop_v",
+            "unit": "V",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "voltage_drop_percent",
+            "unit": "%",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "derated_electrical_life_10k",
+            "unit": "万次",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "life_margin_ratio",
+            "unit": "1",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "ip_adequacy_index",
+            "unit": "1",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "overall_safety_margin",
+            "unit": "1",
+            "precision": 4,
+            "is_primary": true
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况",
+          "name_zh_tw": "標準常規工況",
+          "name_en": "Standard Operating Condition",
+          "name_ja": "標準運転条件",
+          "name_fr": "Condition de service standard",
+          "name_es": "Condición operativa estándar",
+          "inputs": {
+            "operating_voltage": 24,
+            "rated_operational_current": 3,
+            "rated_thermal_current": 10,
+            "load_current": 0.8,
+            "lamp_power": 1.2,
+            "lamp_voltage": 24,
+            "lamp_count": 1,
+            "contact_resistance": 50,
+            "conductor_cross_section": 1,
+            "conductor_length": 20,
+            "ambient_temperature": 40,
+            "rated_electrical_life": 100,
+            "required_operations": 60,
+            "operation_frequency": 300,
+            "ip_rating": "IP65",
+            "utilization_category": "AC-15",
+            "environment_class": "dry_indoor"
+          },
+          "units": {
+            "operating_voltage": "V",
+            "rated_operational_current": "A",
+            "rated_thermal_current": "A",
+            "load_current": "A",
+            "lamp_power": "W",
+            "lamp_voltage": "V",
+            "lamp_count": "1",
+            "contact_resistance": "mΩ",
+            "conductor_cross_section": "mm²",
+            "conductor_length": "m",
+            "ambient_temperature": "°C",
+            "rated_electrical_life": "万次",
+            "required_operations": "万次",
+            "operation_frequency": "次/h"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况",
+          "name_zh_tw": "高負荷臨界工況",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de charge élevée",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "operating_voltage": 24,
+            "rated_operational_current": 3,
+            "rated_thermal_current": 10,
+            "load_current": 2.6,
+            "lamp_power": 1.2,
+            "lamp_voltage": 24,
+            "lamp_count": 1,
+            "contact_resistance": 50,
+            "conductor_cross_section": 1,
+            "conductor_length": 20,
+            "ambient_temperature": 45,
+            "rated_electrical_life": 100,
+            "required_operations": 80,
+            "operation_frequency": 900,
+            "ip_rating": "IP65",
+            "utilization_category": "AC-15",
+            "environment_class": "dry_indoor"
+          },
+          "units": {
+            "operating_voltage": "V",
+            "rated_operational_current": "A",
+            "rated_thermal_current": "A",
+            "load_current": "A",
+            "lamp_power": "W",
+            "lamp_voltage": "V",
+            "lamp_count": "1",
+            "contact_resistance": "mΩ",
+            "conductor_cross_section": "mm²",
+            "conductor_length": "m",
+            "ambient_temperature": "°C",
+            "rated_electrical_life": "万次",
+            "required_operations": "万次",
+            "operation_frequency": "次/h"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况",
+          "name_zh_tw": "超限告警工況",
+          "name_en": "Over-Limit Critical Alert",
+          "name_ja": "許容超過・警告条件",
+          "name_fr": "Alerte critique de dépassement",
+          "name_es": "Alerta crítica por exceso",
+          "inputs": {
+            "operating_voltage": 24,
+            "rated_operational_current": 3,
+            "rated_thermal_current": 10,
+            "load_current": 3.8,
+            "lamp_power": 1.2,
+            "lamp_voltage": 24,
+            "lamp_count": 1,
+            "contact_resistance": 80,
+            "conductor_cross_section": 1,
+            "conductor_length": 25,
+            "ambient_temperature": 55,
+            "rated_electrical_life": 100,
+            "required_operations": 100,
+            "operation_frequency": 1200,
+            "ip_rating": "IP40",
+            "utilization_category": "AC-15",
+            "environment_class": "wet"
+          },
+          "units": {
+            "operating_voltage": "V",
+            "rated_operational_current": "A",
+            "rated_thermal_current": "A",
+            "load_current": "A",
+            "lamp_power": "W",
+            "lamp_voltage": "V",
+            "lamp_count": "1",
+            "contact_resistance": "mΩ",
+            "conductor_cross_section": "mm²",
+            "conductor_length": "m",
+            "ambient_temperature": "°C",
+            "rated_electrical_life": "万次",
+            "required_operations": "万次",
+            "operation_frequency": "次/h"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况",
+          "name_zh_tw": "英制/混合單位換算工況",
+          "name_en": "Imperial / Mixed Units Condition",
+          "name_ja": "ヤードポンド・混合単位条件",
+          "name_fr": "Condition unités impériales / mixtes",
+          "name_es": "Condición unidades imperiales / mixtas",
+          "inputs": {
+            "operating_voltage": 24,
+            "rated_operational_current": 3,
+            "rated_thermal_current": 10,
+            "load_current": 800,
+            "lamp_power": 1200,
+            "lamp_voltage": 24,
+            "lamp_count": 1,
+            "contact_resistance": 50,
+            "conductor_cross_section": 0.00155,
+            "conductor_length": 65.6,
+            "ambient_temperature": 40,
+            "rated_electrical_life": 100,
+            "required_operations": 60,
+            "operation_frequency": 300,
+            "ip_rating": "IP65",
+            "utilization_category": "AC-15",
+            "environment_class": "dry_indoor"
+          },
+          "units": {
+            "operating_voltage": "V",
+            "rated_operational_current": "A",
+            "rated_thermal_current": "A",
+            "load_current": "mA",
+            "lamp_power": "mW",
+            "lamp_voltage": "V",
+            "lamp_count": "1",
+            "contact_resistance": "mΩ",
+            "conductor_cross_section": "in²",
+            "conductor_length": "ft",
+            "ambient_temperature": "°C",
+            "rated_electrical_life": "万次",
+            "required_operations": "万次",
+            "operation_frequency": "次/h"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况",
+          "name_zh_tw": "精密裕度校核工況",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "operating_voltage": 24,
+            "rated_operational_current": 3,
+            "rated_thermal_current": 10,
+            "load_current": 1,
+            "lamp_power": 1.2,
+            "lamp_voltage": 24,
+            "lamp_count": 1,
+            "contact_resistance": 40,
+            "conductor_cross_section": 1,
+            "conductor_length": 12,
+            "ambient_temperature": 35,
+            "rated_electrical_life": 100,
+            "required_operations": 50,
+            "operation_frequency": 240,
+            "ip_rating": "IP67",
+            "utilization_category": "AC-15",
+            "environment_class": "dry_indoor"
+          },
+          "units": {
+            "operating_voltage": "V",
+            "rated_operational_current": "A",
+            "rated_thermal_current": "A",
+            "load_current": "A",
+            "lamp_power": "W",
+            "lamp_voltage": "V",
+            "lamp_count": "1",
+            "contact_resistance": "mΩ",
+            "conductor_cross_section": "mm²",
+            "conductor_length": "m",
+            "ambient_temperature": "°C",
+            "rated_electrical_life": "万次",
+            "required_operations": "万次",
+            "operation_frequency": "次/h"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    },
+    {
+      "id": "EL-1218",
+      "slug": "el-06-028--el-1218",
+      "url": "https://www.supercalculator.top/calc/el-06-028--el-1218",
+      "standard_ref": "REF-EL-06",
+      "title_en": "Fire Alarm Loop Load Calculator",
+      "title_zh": "火灾自动报警 · 回路负荷计算器",
+      "source_file": "src/el-06-028--el-1218.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "detector_count",
+            "type": "number",
+            "default_value": 80,
+            "min": 1,
+            "max": 512,
+            "step": 1,
+            "default_unit": "只",
+            "allowed_units": [
+              "只",
+              "pcs"
+            ],
+            "unit_factors_to_si": {
+              "只": 1,
+              "pcs": 1
+            }
+          },
+          {
+            "key": "detector_current",
+            "type": "number",
+            "default_value": 0.5,
+            "min": 0.01,
+            "max": 10,
+            "step": 0.01,
+            "default_unit": "mA",
+            "allowed_units": [
+              "mA",
+              "A",
+              "μA"
+            ],
+            "unit_factors_to_si": {
+              "mA": 1,
+              "A": 1000,
+              "μA": 0.001
+            }
+          },
+          {
+            "key": "utilization_factor",
+            "type": "number",
+            "default_value": 0.8,
+            "min": 0.1,
+            "max": 1,
+            "step": 0.01,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "margin_factor",
+            "type": "number",
+            "default_value": 1.2,
+            "min": 1,
+            "max": 2,
+            "step": 0.01,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "loop_rated_current",
+            "type": "number",
+            "default_value": 500,
+            "min": 10,
+            "max": 5000,
+            "step": 1,
+            "default_unit": "mA",
+            "allowed_units": [
+              "mA",
+              "A"
+            ],
+            "unit_factors_to_si": {
+              "mA": 1,
+              "A": 1000
+            }
+          },
+          {
+            "key": "loop_voltage",
+            "type": "number",
+            "default_value": 24,
+            "min": 12,
+            "max": 48,
+            "step": 0.1,
+            "default_unit": "V",
+            "allowed_units": [
+              "V",
+              "mV",
+              "kV"
+            ],
+            "unit_factors_to_si": {
+              "V": 1,
+              "mV": 0.001,
+              "kV": 1000
+            }
+          },
+          {
+            "key": "protected_area",
+            "type": "number",
+            "default_value": 500,
+            "min": 1,
+            "max": 100000,
+            "step": 0.1,
+            "default_unit": "m²",
+            "allowed_units": [
+              "m²",
+              "ft²",
+              "cm²"
+            ],
+            "unit_factors_to_si": {
+              "m²": 1,
+              "ft²": 0.09290304,
+              "cm²": 0.0001
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "key": "loop_load_current",
+            "unit": "mA",
+            "precision": 3,
+            "is_primary": true
+          },
+          {
+            "key": "load_ratio",
+            "unit": "%",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "loop_power",
+            "unit": "W",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "lpd",
+            "unit": "W/m²",
+            "precision": 6,
+            "is_primary": false
+          },
+          {
+            "key": "current_density",
+            "unit": "mA/m²",
+            "precision": 6,
+            "is_primary": false
+          },
+          {
+            "key": "max_detectors",
+            "unit": "只",
+            "precision": 0,
+            "is_primary": false
+          },
+          {
+            "key": "spare_capacity",
+            "unit": "只",
+            "precision": 0,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况",
+          "name_zh_tw": "標準常規工況",
+          "name_en": "Standard Operating Condition",
+          "name_ja": "標準運転条件",
+          "name_fr": "Condition de service standard",
+          "name_es": "Condición operativa estándar",
+          "inputs": {
+            "detector_count": 80,
+            "detector_current": 0.5,
+            "utilization_factor": 0.8,
+            "margin_factor": 1.2,
+            "loop_rated_current": 500,
+            "loop_voltage": 24,
+            "protected_area": 500
+          },
+          "units": {
+            "detector_count": "只",
+            "detector_current": "mA",
+            "utilization_factor": "empty",
+            "margin_factor": "empty",
+            "loop_rated_current": "mA",
+            "loop_voltage": "V",
+            "protected_area": "m²"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况",
+          "name_zh_tw": "高負荷臨界工況",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de charge élevée",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "detector_count": 180,
+            "detector_current": 0.5,
+            "utilization_factor": 0.9,
+            "margin_factor": 1.2,
+            "loop_rated_current": 100,
+            "loop_voltage": 24,
+            "protected_area": 800
+          },
+          "units": {
+            "detector_count": "只",
+            "detector_current": "mA",
+            "utilization_factor": "empty",
+            "margin_factor": "empty",
+            "loop_rated_current": "mA",
+            "loop_voltage": "V",
+            "protected_area": "m²"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况",
+          "name_zh_tw": "超限告警工況",
+          "name_en": "Over-Limit Critical Alert",
+          "name_ja": "許容超過・警告条件",
+          "name_fr": "Alerte critique de dépassement",
+          "name_es": "Alerta crítica por exceso",
+          "inputs": {
+            "detector_count": 200,
+            "detector_current": 0.5,
+            "utilization_factor": 1,
+            "margin_factor": 1.3,
+            "loop_rated_current": 100,
+            "loop_voltage": 24,
+            "protected_area": 1000
+          },
+          "units": {
+            "detector_count": "只",
+            "detector_current": "mA",
+            "utilization_factor": "empty",
+            "margin_factor": "empty",
+            "loop_rated_current": "mA",
+            "loop_voltage": "V",
+            "protected_area": "m²"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况",
+          "name_zh_tw": "英制/混合單位換算工況",
+          "name_en": "Imperial / Mixed Units Condition",
+          "name_ja": "ヤードポンド・混合単位条件",
+          "name_fr": "Condition unités impériales / mixtes",
+          "name_es": "Condición unidades imperiales / mixtas",
+          "inputs": {
+            "detector_count": 60,
+            "detector_current": 0.0005,
+            "utilization_factor": 0.8,
+            "margin_factor": 1.2,
+            "loop_rated_current": 0.5,
+            "loop_voltage": 24,
+            "protected_area": 5381.96
+          },
+          "units": {
+            "detector_count": "只",
+            "detector_current": "A",
+            "utilization_factor": "empty",
+            "margin_factor": "empty",
+            "loop_rated_current": "A",
+            "loop_voltage": "V",
+            "protected_area": "ft²"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况",
+          "name_zh_tw": "精密裕度校核工況",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "detector_count": 150,
+            "detector_current": 0.4,
+            "utilization_factor": 0.85,
+            "margin_factor": 1.15,
+            "loop_rated_current": 250,
+            "loop_voltage": 24,
+            "protected_area": 800
+          },
+          "units": {
+            "detector_count": "只",
+            "detector_current": "mA",
+            "utilization_factor": "empty",
+            "margin_factor": "empty",
+            "loop_rated_current": "mA",
+            "loop_voltage": "V",
+            "protected_area": "m²"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    }
+  ]
+}

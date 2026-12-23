@@ -1,0 +1,21 @@
+{
+  "article_id": "TRD-01884",
+  "article_key": "el-06-season-la38-11d-safety-margin-4-cases",
+  "title_en": "0 → 0.667: One LA38-11D Push-Button, Four Seasonal Cases, a 66.7-Point Safety-Margin Gap",
+  "source_report": "https://www.supercalculator.top/insights/el-06-season-la38-11d-safety-margin-4-cases",
+  "chart_type": "bar",
+  "unit": "1",
+  "labels": [
+    "冬季/低温工况",
+    "过渡季基准",
+    "夏季/高温工况",
+    "极端气温工况"
+  ],
+  "values": [
+    0,
+    0.333333,
+    0.666667,
+    0.666667
+  ],
+  "highlight_index": 0
+}

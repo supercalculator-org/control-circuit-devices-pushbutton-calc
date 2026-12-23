@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0 → 0.667: One LA38-11D Push-Button, Four Seasonal Cases, a 66.7-Point Safety-Margin Gap — Offline Preview</title>
+<style>
+:root{--blue:#2563EB;--slate:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--ok:#059669;--warn:#D97706;--crit:#DC2626}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--slate);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+h1{font-size:26px;line-height:1.3;margin:8px 0 6px}h2{font-size:18px;margin:26px 0 12px}.sub{color:var(--muted);font-size:14px}
+.chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#EFF6FF;color:var(--blue);margin-right:6px}
+.chip.dark{background:#E2E8F0;color:var(--slate)}.grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--slate)}
+input:focus,select:focus{outline:2px solid #BFDBFE;border-color:var(--blue)}.row{display:flex;gap:8px}.row>*{flex:1}
+button{cursor:pointer;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--slate);padding:9px 14px}
+button:hover{border-color:var(--blue);color:var(--blue)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover{background:#1D4ED8;color:#fff}
+.btnbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.result{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:2px 0 2px}.unit{color:var(--muted);font-size:13px}
+.status{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:99px}
+.status.safe{background:#ECFDF5;color:var(--ok)}.status.warning{background:#FFFBEB;color:var(--warn)}.status.critical{background:#FEF2F2;color:var(--crit)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#F8FAFC}td.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:linear-gradient(180deg,#60A5FA,#2563EB);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.bar.hl{background:linear-gradient(180deg,#FCD34D,#D97706)}.bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.xlab{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--muted);text-align:center}.xlab>*{flex:1;word-break:break-word}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}a{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header>
+<span class="chip">Electrical &amp; Power</span><span class="chip dark">EL-06</span><span class="chip dark">trend</span>
+<h1>0 → 0.667: One LA38-11D Push-Button, Four Seasonal Cases, a 66.7-Point Safety-Margin Gap</h1>
+<div class="sub">Four reproducible parameter sets, ten calculation steps: the winter case trips the warning threshold while summer and extreme cases both cap out at 0.667.</div>
+<div class="sub" style="margin-top:6px">Offline interactive preview · single file, zero CDN · 2 real calculators inlined</div>
+</header>
+<h2>Chart data · bar (1)</h2><div class="card"><div class="bars">
+<div class="bar hl" style="height:4px"><span>0</span></div>
+<div class="bar" style="height:47px"><span>0.333333</span></div>
+<div class="bar" style="height:93px"><span>0.666667</span></div>
+<div class="bar" style="height:93px"><span>0.666667</span></div>
+</div><div class="xlab">
+<div>冬季/低温工况</div>
+<div>过渡季基准</div>
+<div>夏季/高温工况</div>
+<div>极端气温工况</div>
+</div></div>
+<h2>Interactive calculator</h2>
+<div class="grid">
+<div class="card"><label>Calculator</label><select id="calcSel"></select><div id="fields"></div>
+<label>Preset (sample_cases)</label><select id="caseSel"></select>
+<div class="btnbar"><button class="primary" id="runBtn">Run calculation</button><button id="resetBtn">Reset defaults</button></div>
+<p class="small" style="margin-top:14px">Switch parameters above — results recompute instantly. All logic is the exact <code>implementation.js_code</code> from SuperCalculator, inlined into this file.</p></div>
+<div class="card"><div class="sub">PRIMARY OUTPUT</div><div class="result" id="mainOut">—</div><div class="unit" id="mainUnit"></div>
+<div style="margin-top:10px"><span class="status safe" id="statusBadge">safe</span> <span class="small" id="calcId"></span></div>
+<h2 style="margin-top:22px">All outputs</h2><table><thead><tr><th>Output</th><th>Value</th><th>Unit</th></tr></thead><tbody id="outBody"></tbody></table>
+<h2 style="margin-top:22px">Audit steps</h2><table><thead><tr><th>#</th><th>Formula</th><th>Substituted</th><th>Value</th><th>Unit</th></tr></thead><tbody id="stepBody"></tbody></table></div>
+</div>
+<footer><div>MIT © TRANSCEND DATA LLC · <a href="https://www.supercalculator.top/insights/el-06-season-la38-11d-safety-margin-4-cases" target="_blank" rel="noopener">https://www.supercalculator.top/insights/el-06-season-la38-11d-safety-margin-4-cases</a></div>
+<a id="pdfBtn" href="https://www.supercalculator.top/calc/e2-low_voltage_apparatus-05-074--el-5389" target="_blank" rel="noopener"><button class="primary">前往 SuperCalculator 导出带审计链 PDF 报告 →</button></a></footer>
+</div><script>
+const SCHEMAS = {"e2-low_voltage_apparatus-05-074--el-5389":{"id":"EL-5389","title":"GB/T 14048.5 Control Circuit Devices & Pushbutton Pilot Light Specification Check — LA38-11D 24 V Illuminated Pushbutton (IP40/IP65)","url":"https://www.supercalculator.top/calc/e2-low_voltage_apparatus-05-074--el-5389","inputs":[{"key":"operating_voltage","type":"number","def":24,"unit":"V","units":["V","kV","mV"],"min":5,"max":1000,"step":1,"options":null},{"key":"rated_operational_current","type":"number","def":3,"unit":"A","units":["A","mA","kA"],"min":0.01,"max":100,"step":0.01,"options":null},{"key":"rated_thermal_current","type":"number","def":10,"unit":"A","units":["A","mA"],"min":0.1,"max":200,"step":0.1,"options":null},{"key":"load_current","type":"number","def":0.8,"unit":"A","units":["A","mA"],"min":0,"max":50,"step":0.01,"options":null},{"key":"lamp_power","type":"number","def":1.2,"unit":"W","units":["W","mW","kW"],"min":0,"max":20,"step":0.01,"options":null},{"key":"lamp_voltage","type":"number","def":24,"unit":"V","units":["V","mV"],"min":1,"max":500,"step":1,"options":null},{"key":"lamp_count","type":"number","def":1,"unit":"1","units":["1"],"min":0,"max":16,"step":1,"options":null},{"key":"contact_resistance","type":"number","def":50,"unit":"mΩ","units":["mΩ","Ω","kΩ"],"min":0.1,"max":1000,"step":0.1,"options":null},{"key":"conductor_cross_section","type":"number","def":1,"unit":"mm²","units":["mm²","cm²","in²"],"min":0.1,"max":50,"step":0.01,"options":null},{"key":"conductor_length","type":"number","def":20,"unit":"m","units":["m","ft","mm","in"],"min":0.1,"max":500,"step":0.1,"options":null},{"key":"ambient_temperature","type":"number","def":40,"unit":"°C","units":["°C"],"min":-25,"max":80,"step":0.5,"options":null},{"key":"rated_electrical_life","type":"number","def":100,"unit":"万次","units":["万次","次"],"min":1,"max":1000,"step":1,"options":null},{"key":"required_operations","type":"number","def":60,"unit":"万次","units":["万次","次"],"min":0.1,"max":1000,"step":0.1,"options":null},{"key":"operation_frequency","type":"number","def":300,"unit":"次/h","units":["次/h"],"min":1,"max":3000,"step":1,"options":null},{"key":"ip_rating","type":"select","def":"IP65","unit":"","units":[],"options":["IP40","IP54","IP65","IP67"]},{"key":"utilization_category","type":"select","def":"AC-15","unit":"","units":[],"options":["AC-15","AC-14","DC-13","DC-12"]},{"key":"environment_class","type":"select","def":"dry_indoor","unit":"","units":[],"options":["dry_indoor","dusty","wet","corrosive"]}],"outputs":[{"key":"lamp_current_a","unit":"A","primary":false},{"key":"total_load_current_a","unit":"A","primary":false},{"key":"current_load_factor","unit":"1","primary":false},{"key":"contact_power_w","unit":"W","primary":false},{"key":"terminal_temp_rise_k","unit":"K","primary":false},{"key":"terminal_temperature_c","unit":"°C","primary":false},{"key":"voltage_drop_v","unit":"V","primary":false},{"key":"voltage_drop_percent","unit":"%","primary":false},{"key":"derated_electrical_life_10k","unit":"万次","primary":false},{"key":"life_margin_ratio","unit":"1","primary":false},{"key":"ip_adequacy_index","unit":"1","primary":false},{"key":"overall_safety_margin","unit":"1","primary":true}],"cases":[{"case_id":"case-01-standard","name":"Standard Operating Condition","inputs":{"operating_voltage":24,"rated_operational_current":3,"rated_thermal_current":10,"load_current":0.8,"lamp_power":1.2,"lamp_voltage":24,"lamp_count":1,"contact_resistance":50,"conductor_cross_section":1,"conductor_length":20,"ambient_temperature":40,"rated_electrical_life":100,"required_operations":60,"operation_frequency":300,"ip_rating":"IP65","utilization_category":"AC-15","environment_class":"dry_indoor"},"units":{"operating_voltage":"V","rated_operational_current":"A","rated_thermal_current":"A","load_current":"A","lamp_power":"W","lamp_voltage":"V","lamp_count":"1","contact_resistance":"mΩ","conductor_cross_section":"mm²","conductor_length":"m","ambient_temperature":"°C","rated_electrical_life":"万次","required_operations":"万次","operation_frequency":"次/h"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition","inputs":{"operating_voltage":24,"rated_operational_current":3,"rated_thermal_current":10,"load_current":2.6,"lamp_power":1.2,"lamp_voltage":24,"lamp_count":1,"contact_resistance":50,"conductor_cross_section":1,"conductor_length":20,"ambient_temperature":45,"rated_electrical_life":100,"required_operations":80,"operation_frequency":900,"ip_rating":"IP65","utilization_category":"AC-15","environment_class":"dry_indoor"},"units":{"operating_voltage":"V","rated_operational_current":"A","rated_thermal_current":"A","load_current":"A","lamp_power":"W","lamp_voltage":"V","lamp_count":"1","contact_resistance":"mΩ","conductor_cross_section":"mm²","conductor_length":"m","ambient_temperature":"°C","rated_electrical_life":"万次","required_operations":"万次","operation_frequency":"次/h"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Critical Alert","inputs":{"operating_voltage":24,"rated_operational_current":3,"rated_thermal_current":10,"load_current":3.8,"lamp_power":1.2,"lamp_voltage":24,"lamp_count":1,"contact_resistance":80,"conductor_cross_section":1,"conductor_length":25,"ambient_temperature":55,"rated_electrical_life":100,"required_operations":100,"operation_frequency":1200,"ip_rating":"IP40","utilization_category":"AC-15","environment_class":"wet"},"units":{"operating_voltage":"V","rated_operational_current":"A","rated_thermal_current":"A","load_current":"A","lamp_power":"W","lamp_voltage":"V","lamp_count":"1","contact_resistance":"mΩ","conductor_cross_section":"mm²","conductor_length":"m","ambient_temperature":"°C","rated_electrical_life":"万次","required_operations":"万次","operation_frequency":"次/h"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Condition","inputs":{"operating_voltage":24,"rated_operational_current":3,"rated_thermal_current":10,"load_current":800,"lamp_power":1200,"lamp_voltage":24,"lamp_count":1,"contact_resistance":50,"conductor_cross_section":0.00155,"conductor_length":65.6,"ambient_temperature":40,"rated_electrical_life":100,"required_operations":60,"operation_frequency":300,"ip_rating":"IP65","utilization_category":"AC-15","environment_class":"dry_indoor"},"units":{"operating_voltage":"V","rated_operational_current":"A","rated_thermal_current":"A","load_current":"mA","lamp_power":"mW","lamp_voltage":"V","lamp_count":"1","contact_resistance":"mΩ","conductor_cross_section":"in²","conductor_length":"ft","ambient_temperature":"°C","rated_electrical_life":"万次","required_operations":"万次","operation_frequency":"次/h"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification","inputs":{"operating_voltage":24,"rated_operational_current":3,"rated_thermal_current":10,"load_current":1,"lamp_power":1.2,"lamp_voltage":24,"lamp_count":1,"contact_resistance":40,"conductor_cross_section":1,"conductor_length":12,"ambient_temperature":35,"rated_electrical_life":100,"required_operations":50,"operation_frequency":240,"ip_rating":"IP67","utilization_category":"AC-15","environment_class":"dry_indoor"},"units":{"operating_voltage":"V","rated_operational_current":"A","rated_thermal_current":"A","load_current":"A","lamp_power":"W","lamp_voltage":"V","lamp_count":"1","contact_resistance":"mΩ","conductor_cross_section":"mm²","conductor_length":"m","ambient_temperature":"°C","rated_electrical_life":"万次","required_operations":"万次","operation_frequency":"次/h"}}]},"el-06-028--el-1218":{"id":"EL-1218","title":"Fire Alarm Loop Load Calculator","url":"https://www.supercalculator.top/calc/el-06-028--el-1218","inputs":[{"key":"detector_count","type":"number","def":80,"unit":"只","units":["只","pcs"],"min":1,"max":512,"step":1,"options":null},{"key":"detector_current","type":"number","def":0.5,"unit":"mA","units":["mA","A","μA"],"min":0.01,"max":10,"step":0.01,"options":null},{"key":"utilization_factor","type":"number","def":0.8,"unit":"empty","units":["empty"],"min":0.1,"max":1,"step":0.01,"options":null},{"key":"margin_factor","type":"number","def":1.2,"unit":"empty","units":["empty"],"min":1,"max":2,"step":0.01,"options":null},{"key":"loop_rated_current","type":"number","def":500,"unit":"mA","units":["mA","A"],"min":10,"max":5000,"step":1,"options":null},{"key":"loop_voltage","type":"number","def":24,"unit":"V","units":["V","mV","kV"],"min":12,"max":48,"step":0.1,"options":null},{"key":"protected_area","type":"number","def":500,"unit":"m²","units":["m²","ft²","cm²"],"min":1,"max":100000,"step":0.1,"options":null}],"outputs":[{"key":"loop_load_current","unit":"mA","primary":true},{"key":"load_ratio","unit":"%","primary":false},{"key":"loop_power","unit":"W","primary":false},{"key":"lpd","unit":"W/m²","primary":false},{"key":"current_density","unit":"mA/m²","primary":false},{"key":"max_detectors","unit":"只","primary":false},{"key":"spare_capacity","unit":"只","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Operating Condition","inputs":{"detector_count":80,"detector_current":0.5,"utilization_factor":0.8,"margin_factor":1.2,"loop_rated_current":500,"loop_voltage":24,"protected_area":500},"units":{"detector_count":"只","detector_current":"mA","utilization_factor":"empty","margin_factor":"empty","loop_rated_current":"mA","loop_voltage":"V","protected_area":"m²"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition","inputs":{"detector_count":180,"detector_current":0.5,"utilization_factor":0.9,"margin_factor":1.2,"loop_rated_current":100,"loop_voltage":24,"protected_area":800},"units":{"detector_count":"只","detector_current":"mA","utilization_factor":"empty","margin_factor":"empty","loop_rated_current":"mA","loop_voltage":"V","protected_area":"m²"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Critical Alert","inputs":{"detector_count":200,"detector_current":0.5,"utilization_factor":1,"margin_factor":1.3,"loop_rated_current":100,"loop_voltage":24,"protected_area":1000},"units":{"detector_count":"只","detector_current":"mA","utilization_factor":"empty","margin_factor":"empty","loop_rated_current":"mA","loop_voltage":"V","protected_area":"m²"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Condition","inputs":{"detector_count":60,"detector_current":0.0005,"utilization_factor":0.8,"margin_factor":1.2,"loop_rated_current":0.5,"loop_voltage":24,"protected_area":5381.96},"units":{"detector_count":"只","detector_current":"A","utilization_factor":"empty","margin_factor":"empty","loop_rated_current":"A","loop_voltage":"V","protected_area":"ft²"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification","inputs":{"detector_count":150,"detector_current":0.4,"utilization_factor":0.85,"margin_factor":1.15,"loop_rated_current":250,"loop_voltage":24,"protected_area":800},"units":{"detector_count":"只","detector_current":"mA","utilization_factor":"empty","margin_factor":"empty","loop_rated_current":"mA","loop_voltage":"V","protected_area":"m²"}}]}};
+const CALCS = {};
+CALCS["e2-low_voltage_apparatus-05-074--el-5389"] = (function () {
+function calculate(inputs, units) {
+  const inp = (inputs && typeof inputs === 'object') ? inputs : {};
+  const un = (units && typeof units === 'object') ? units : {};
+  const G = 1e-12;
+  const r6 = function (v) { return Math.round(v * 1000000) / 1000000; };
+  const num = function (v, d) { const n = Number(v); return isFinite(n) ? n : d; };
+  const pick = function (k, d) { return num(inp[k], d); };
+  const conv = function (k, d, fmap, fdef) {
+    const raw = pick(k, d);
+    let f = (fdef === undefined) ? 1 : fdef;
+    const uk = un[k];
+    if (uk !== undefined && uk !== null && fmap && fmap[uk] !== undefined) { f = fmap[uk]; }
+    return raw * f;
+  };
+  const sel = function (k, d, allowed) {
+    const v = inp[k];
+    if (typeof v === 'string' && allowed.indexOf(v) >= 0) { return v; }
+    return d;
+  };
+  const FC = { A: 1, mA: 0.001, kA: 1000 };
+  const FV = { V: 1, kV: 1000, mV: 0.001 };
+  const FP = { W: 1, mW: 0.001, kW: 1000 };
+  const FR = { 'mΩ': 1, 'Ω': 1000, 'kΩ': 1000000 };
+  const FA = { 'mm²': 1, 'cm²': 100, 'in²': 645.16 };
+  const FL = { m: 1, ft: 0.3048, mm: 0.001, in: 0.0254 };
+  const FT = { '°C': 1 };
+  const FN = { '万次': 1, '次': 0.0001 };
+  const FF = { '次/h': 1 };
+  const FU = { '1': 1 };
+  const U = conv('operating_voltage', 24, FV);
+  const Ie = conv('rated_operational_current', 3, FC);
+  const Ith = conv('rated_thermal_current', 10, FC);
+  const Iload = conv('load_current', 0.8, FC);
+  const Plamp = conv('lamp_power', 1.2, FP);
+  const Ulamp = conv('lamp_voltage', 24, FV);
+  const nLamp = conv('lamp_count', 1, FU);
+  const RmO = conv('contact_resistance', 50, FR);
+  const S = conv('conductor_cross_section', 1.0, FA);
+  const L = conv('conductor_length', 20, FL);
+  const Tamb = conv('ambient_temperature', 40, FT);
+  const Nrated = conv('rated_electrical_life', 100, FN);
+  const Nreq = conv('required_operations', 60, FN);
+  const freq = conv('operation_frequency', 300, FF);
+  const ip = sel('ip_rating', 'IP65', ['IP40', 'IP54', 'IP65', 'IP67']);
+  const cat = sel('utilization_category', 'AC-15', ['AC-15', 'AC-14', 'DC-13', 'DC-12']);
+  const env = sel('environment_class', 'dry_indoor', ['dry_indoor', 'dusty', 'wet', 'corrosive']);
+  const Ue = Math.max(U, 1e-6);
+  const IeS = Math.max(Ie, G);
+  const IthS = Math.max(Ith, G);
+  const UlS = Math.max(Ulamp, G);
+  const SS = Math.max(S, G);
+  const LS = Math.max(L, 0);
+  const nL = Math.max(0, Math.min(nLamp, 16));
+  const steps = [];
+  steps.push({ step_no: 1, key: 'normalized_inputs', formula: 'X_SI = X_value * unit_factor', substituted: 'Ue=' + r6(Ue) + 'V Ie=' + r6(IeS) + 'A Ith=' + r6(IthS) + 'A S=' + r6(SS) + 'mm2 L=' + r6(LS) + 'm', value: r6(SS), unit: 'mm2' });
+  const IlampEach = Plamp / UlS;
+  steps.push({ step_no: 2, key: 'lamp_current_a', formula: 'I_lamp_each = P_lamp / U_lamp', substituted: r6(Plamp) + ' / ' + r6(UlS), value: r6(IlampEach), unit: 'A' });
+  const Ilamp = IlampEach * nL;
+  const Itotal = Iload + Ilamp;
+  steps.push({ step_no: 3, key: 'total_load_current_a', formula: 'I_total = I_load + n * I_lamp_each', substituted: r6(Iload) + ' + ' + r6(nL) + ' * ' + r6(IlampEach), value: r6(Itotal), unit: 'A' });
+  const kI = Itotal / IeS;
+  steps.push({ step_no: 4, key: 'current_load_factor', formula: 'k = I_total / Ie', substituted: r6(Itotal) + ' / ' + r6(IeS), value: r6(kI), unit: '1' });
+  const kTh = Itotal / IthS;
+  const Rc = Math.max(RmO, 0) / 1000;
+  const Pcontact = Itotal * Itotal * Rc;
+  steps.push({ step_no: 5, key: 'contact_power_w', formula: 'P_c = I_total^2 * Rc', substituted: r6(Itotal) + '^2 * ' + r6(Rc), value: r6(Pcontact), unit: 'W' });
+  const dT = 60 * kTh * kTh;
+  const Tterm = Tamb + dT;
+  steps.push({ step_no: 6, key: 'terminal_temp_rise_k', formula: 'dT = 60 * (I_total / Ith)^2', substituted: '60 * (' + r6(Itotal) + ' / ' + r6(IthS) + ')^2', value: r6(dT), unit: 'K' });
+  const Tcu = Math.min(Math.max(Tterm, -30), 160);
+  const rhoT = 0.0175 * (1 + 0.00393 * (Tcu - 20));
+  const dU = 2 * rhoT * LS * Itotal / SS;
+  const dUpct = dU / Ue * 100;
+  steps.push({ step_no: 7, key: 'voltage_drop_percent', formula: 'dU% = 2 * rho(T) * L * I_total / S / Ue * 100', substituted: '2 * ' + r6(rhoT) + ' * ' + r6(LS) + ' * ' + r6(Itotal) + ' / ' + r6(SS), value: r6(dUpct), unit: '%' });
+  const nExp = (cat === 'AC-15' || cat === 'AC-14') ? 3.0 : ((cat === 'DC-13') ? 2.5 : 2.0);
+  let Ne = Nrated;
+  if (Itotal > IeS) { Ne = Nrated * Math.pow(IeS / Itotal, nExp); }
+  const lifeMargin = Ne / Math.max(Nreq, G);
+  steps.push({ step_no: 8, key: 'life_margin_ratio', formula: 'N_e = N_r * (Ie / I_total)^n', substituted: r6(Nrated) + ' * (' + r6(IeS) + ' / ' + r6(Itotal) + ')^' + nExp, value: r6(Ne), unit: '万次' });
+  const ipCapMap = { 'IP40': 1, 'IP54': 2, 'IP65': 3, 'IP67': 4 };
+  const envMap = { dry_indoor: 1, dusty: 2, wet: 3, corrosive: 4 };
+  const ipIdx = ipCapMap[ip] - envMap[env];
+  steps.push({ step_no: 9, key: 'ip_adequacy_index', formula: 'ip_index = C_ip - R_env', substituted: ipCapMap[ip] + ' - ' + envMap[env], value: ipIdx, unit: '1' });
+  const fRatio = freq / 1200;
+  const mCur = 1 - kI;
+  const mTmp = (60 - dT) / 60;
+  const mVol = (10 - dUpct) / 10;
+  const mLif = lifeMargin - 1;
+  const mIp = ipIdx / 3;
+  const mFrq = 1 - fRatio;
+  let overall = Math.min(mCur, mTmp, mVol, mLif, mIp, mFrq);
+  overall = Math.max(Math.min(overall, 1), -1);
+  const ovr = r6(overall);
+  steps.push({ step_no: 10, key: 'overall_safety_margin', formula: 'M = min(m_I, m_T, m_U, m_N, m_IP, m_f)', substituted: 'min(' + r6(mCur) + ', ' + r6(mTmp) + ', ' + r6(mVol) + ', ' + r6(mLif) + ', ' + r6(mIp) + ', ' + r6(mFrq) + ')', value: ovr, unit: '1' });
+  let status = 'safe';
+  let tidx = 0;
+  if (ovr < 0 || kI > 1.25 || dUpct > 15) { status = 'critical'; tidx = 2; }
+  else if (ovr <= 0.25) { status = 'warning'; tidx = 1; }
+  return {
+    outputs: {
+      lamp_current_a: r6(Ilamp),
+      total_load_current_a: r6(Itotal),
+      current_load_factor: r6(kI),
+      contact_power_w: r6(Pcontact),
+      terminal_temp_rise_k: r6(dT),
+      terminal_temperature_c: r6(Tterm),
+      voltage_drop_v: r6(dU),
+      voltage_drop_percent: r6(dUpct),
+      derated_electrical_life_10k: r6(Ne),
+      life_margin_ratio: r6(lifeMargin),
+      ip_adequacy_index: ipIdx,
+      overall_safety_margin: ovr
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: tidx
+  };
+}
+
+return { calculate };
+})();
+
+CALCS["el-06-028--el-1218"] = (function () {
+function calculate(inputs, units) {
+  const inp = inputs || {};
+  const u = units || {};
+
+  const toNum = (v, d) => {
+    const n = typeof v === 'number' ? v : parseFloat(v);
+    return Number.isFinite(n) ? n : d;
+  };
+
+  const CURRENT_FACTORS = { 'mA': 1.0, 'A': 1000.0, 'uA': 0.001, 'μA': 0.001 };
+  const AREA_FACTORS = { 'm2': 1.0, 'm²': 1.0, 'ft2': 0.09290304, 'ft²': 0.09290304, 'cm2': 0.0001, 'cm²': 0.0001 };
+  const VOLTAGE_FACTORS = { 'V': 1.0, 'mV': 0.001, 'kV': 1000.0 };
+
+  const pick = (map, key, fallback) => {
+    if (Object.prototype.hasOwnProperty.call(map, key)) return map[key];
+    return fallback;
+  };
+
+  const N_raw = toNum(inp.detector_count, 80);
+  const phi_raw = toNum(inp.detector_current, 0.5);
+  const phi_unit = u.detector_current || 'mA';
+  const phi = phi_raw * pick(CURRENT_FACTORS, phi_unit, 1.0);
+
+  const UF_raw = toNum(inp.utilization_factor, 0.8);
+  const MF_raw = toNum(inp.margin_factor, 1.2);
+
+  const ir_raw = toNum(inp.loop_rated_current, 500);
+  const ir_unit = u.loop_rated_current || 'mA';
+  const iRated = ir_raw * pick(CURRENT_FACTORS, ir_unit, 1.0);
+
+  const v_raw = toNum(inp.loop_voltage, 24);
+  const v_unit = u.loop_voltage || 'V';
+  const V = v_raw * pick(VOLTAGE_FACTORS, v_unit, 1.0);
+
+  const a_raw = toNum(inp.protected_area, 500);
+  const a_unit = u.protected_area || 'm²';
+  const A = a_raw * pick(AREA_FACTORS, a_unit, 1.0);
+
+  const N = Math.max(0, N_raw);
+  const phiS = Math.max(0, phi);
+  const UFs = Math.min(1, Math.max(0, UF_raw));
+  const MFs = Math.max(1, MF_raw);
+  const iRatedS = Math.max(1e-9, iRated);
+  const VS = Math.max(0, V);
+  const AS = Math.max(1e-9, A);
+
+  const loopLoadCurrent = N * phiS * UFs * MFs;
+  const loadRatio = (loopLoadCurrent / iRatedS) * 100;
+  const loopPower = (loopLoadCurrent / 1000) * VS;
+  const lpd = loopPower / AS;
+  const currentDensity = loopLoadCurrent / AS;
+  const maxDetectors = phiS > 0 ? Math.floor(iRatedS / (phiS * UFs * MFs)) : 0;
+  const spareCapacity = Math.max(0, maxDetectors - N);
+
+  let status = 'safe';
+  let idx = 0;
+  if (loadRatio > 100) { status = 'critical'; idx = 2; }
+  else if (loadRatio > 80) { status = 'warning'; idx = 1; }
+
+  const steps = [
+    {
+      step_no: 1,
+      key: 'unit_normalization',
+      formula: 'Φ_SI = Φ × k_Φ ; I_rated_SI = I_rated × k_I ; A_SI = A × k_A',
+      substituted: 'Φ=' + phi_raw + phi_unit + '→' + phi.toFixed(4) + 'mA ; I_rated=' + ir_raw + ir_unit + '→' + iRated.toFixed(4) + 'mA ; A=' + a_raw + a_unit + '→' + A.toFixed(4) + 'm²',
+      value: phi,
+      unit: 'mA'
+    },
+    {
+      step_no: 2,
+      key: 'loop_load_current',
+      formula: 'I_load = N × Φ × UF × MF',
+      substituted: N + ' × ' + phiS.toFixed(4) + ' × ' + UFs.toFixed(3) + ' × ' + MFs.toFixed(3),
+      value: loopLoadCurrent,
+      unit: 'mA'
+    },
+    {
+      step_no: 3,
+      key: 'load_ratio',
+      formula: 'η = I_load / I_rated × 100%',
+      substituted: loopLoadCurrent.toFixed(4) + ' / ' + iRatedS.toFixed(4) + ' × 100',
+      value: loadRatio,
+      unit: '%'
+    },
+    {
+      step_no: 4,
+      key: 'loop_power',
+      formula: 'P = I_load × U / 1000',
+      substituted: loopLoadCurrent.toFixed(4) + ' × ' + VS.toFixed(3) + ' / 1000',
+      value: loopPower,
+      unit: 'W'
+    },
+    {
+      step_no: 5,
+      key: 'lpd',
+      formula: 'LPD = P / A',
+      substituted: loopPower.toFixed(6) + ' / ' + AS.toFixed(4),
+      value: lpd,
+      unit: 'W/m²'
+    },
+    {
+      step_no: 6,
+      key: 'current_density',
+      formula: 'E = I_load / A',
+      substituted: loopLoadCurrent.toFixed(4) + ' / ' + AS.toFixed(4),
+      value: currentDensity,
+      unit: 'mA/m²'
+    },
+    {
+      step_no: 7,
+      key: 'max_detectors',
+      formula: 'N_max = floor(I_rated / (Φ × UF × MF))',
+      substituted: 'floor(' + iRatedS.toFixed(4) + ' / (' + phiS.toFixed(4) + ' × ' + UFs.toFixed(3) + ' × ' + MFs.toFixed(3) + '))',
+      value: maxDetectors,
+      unit: '只'
+    },
+    {
+      step_no: 8,
+      key: 'spare_capacity',
+      formula: 'N_spare = max(0, N_max − N)',
+      substituted: 'max(0, ' + maxDetectors + ' − ' + N + ')',
+      value: spareCapacity,
+      unit: '只'
+    }
+  ];
+
+  return {
+    outputs: {
+      loop_load_current: Number(loopLoadCurrent.toFixed(4)),
+      load_ratio: Number(loadRatio.toFixed(3)),
+      loop_power: Number(loopPower.toFixed(4)),
+      lpd: Number(lpd.toFixed(6)),
+      current_density: Number(currentDensity.toFixed(6)),
+      max_detectors: maxDetectors,
+      spare_capacity: spareCapacity
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: idx
+  };
+}
+return { calculate };
+})();
+
+const $ = id => document.getElementById(id);
+const sel = $('calcSel'), fields = $('fields'), caseSel = $('caseSel');
+function num(v){ if(typeof v === 'number') return Number.isFinite(v) ? (Math.round(v*1e6)/1e6).toString() : String(v); return v === null || v === undefined ? '-' : String(v); }
+Object.keys(SCHEMAS).forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = SCHEMAS[s].id + ' · ' + SCHEMAS[s].title; sel.appendChild(o); });
+function buildFields(slug){
+  const sc = SCHEMAS[slug]; fields.innerHTML = '';
+  sc.inputs.forEach(i => {
+    const lab = document.createElement('label'); lab.textContent = i.key + (i.unit ? ' (' + i.unit + ')' : ''); fields.appendChild(lab);
+    const row = document.createElement('div'); row.className = 'row';
+    let inp;
+    if (i.options && i.options.length){ inp = document.createElement('select'); i.options.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=String(v); inp.appendChild(o); }); }
+    else { inp = document.createElement('input'); inp.type='number'; if(i.min!==undefined) inp.min=i.min; if(i.max!==undefined) inp.max=i.max; inp.step = i.step || 'any'; }
+    inp.id = 'f_' + i.key; inp.dataset.key = i.key; inp.value = i.def === undefined || i.def === null ? '' : i.def;
+    inp.addEventListener('input', run); inp.addEventListener('change', run);
+    row.appendChild(inp);
+    if (i.units && i.units.length > 1){ const u = document.createElement('select'); u.id='u_'+i.key; u.dataset.unit=i.key; i.units.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;u.appendChild(o);}); u.value=i.unit; u.addEventListener('change',run); row.appendChild(u); }
+    fields.appendChild(row);
+  });
+  caseSel.innerHTML = '';
+  const none = document.createElement('option'); none.value=''; none.textContent='— manual —'; caseSel.appendChild(none);
+  sc.cases.forEach((c,idx)=>{ const o=document.createElement('option'); o.value=String(idx); o.textContent=c.case_id+' · '+c.name; caseSel.appendChild(o); });
+}
+function collect(slug){
+  const sc = SCHEMAS[slug], inputs={}, units={};
+  sc.inputs.forEach(i=>{
+    const el = document.getElementById('f_'+i.key); let v = el ? el.value : i.def;
+    if (!(i.options && i.options.length) && v !== '') v = Number(v);
+    inputs[i.key] = v;
+    const u = document.getElementById('u_'+i.key); if(u) units[i.key]=u.value; else if(i.unit) units[i.key]=i.unit;
+  });
+  return {inputs, units};
+}
+function run(){
+  const slug = sel.value, sc = SCHEMAS[slug], fn = CALCS[slug];
+  if(!fn || !fn.calculate) return;
+  const {inputs, units} = collect(slug);
+  let r;
+  try { r = fn.calculate(inputs, units); } catch(e){ $('mainOut').textContent='error'; $('mainUnit').textContent=String(e.message||e); return; }
+  const outs = (r && r.outputs) || {};
+  const primary = sc.outputs.find(o=>o.primary) || sc.outputs[0];
+  const pk = primary ? primary.key : Object.keys(outs)[0];
+  $('mainOut').textContent = num(outs[pk]);
+  $('mainUnit').textContent = (primary && primary.unit) || '';
+  const badge = $('statusBadge'); badge.textContent = r.status || '-'; badge.className = 'status ' + (['safe','warning','critical'].includes(r.status) ? r.status : 'safe');
+  $('calcId').textContent = sc.id + ' · triggered_threshold_index=' + (r.triggered_threshold_index === undefined ? '-' : r.triggered_threshold_index);
+  const ob = $('outBody'); ob.innerHTML='';
+  Object.keys(outs).forEach(k=>{ const o=sc.outputs.find(x=>x.key===k); const tr=document.createElement('tr'); tr.innerHTML='<td class="mono">'+k+'</td><td class="mono">'+num(outs[k])+'</td><td>'+((o&&o.unit)||'')+'</td>'; ob.appendChild(tr); });
+  const sb = $('stepBody'); sb.innerHTML='';
+  ((r && r.steps) || []).forEach(s=>{ const tr=document.createElement('tr'); tr.innerHTML='<td>'+s.step_no+'</td><td class="mono">'+num(s.formula)+'</td><td class="mono">'+num(s.substituted)+'</td><td class="mono">'+num(s.value)+'</td><td>'+num(s.unit)+'</td>'; sb.appendChild(tr); });
+}
+sel.addEventListener('change', ()=>{ buildFields(sel.value); $('pdfBtn').href = SCHEMAS[sel.value].url; run(); });
+caseSel.addEventListener('change', ()=>{
+  const idx = caseSel.value; if(idx==='') return;
+  const c = SCHEMAS[sel.value].cases[Number(idx)];
+  Object.entries(c.inputs||{}).forEach(([k,v])=>{ const el=document.getElementById('f_'+k); if(el) el.value=v; });
+  Object.entries(c.units||{}).forEach(([k,v])=>{ const el=document.getElementById('u_'+k); if(el) el.value=v; });
+  run();
+});
+$('runBtn').addEventListener('click', run);
+$('resetBtn').addEventListener('click', ()=>{ buildFields(sel.value); run(); });
+buildFields(sel.value); run();
+
+</script></body></html>

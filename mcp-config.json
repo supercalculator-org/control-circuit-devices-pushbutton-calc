@@ -1,0 +1,492 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-01884",
+    "key": "el-06-season-la38-11d-safety-margin-4-cases",
+    "kind": "trend",
+    "domain": "EL",
+    "sub_category": "EL-06",
+    "report_url": "https://www.supercalculator.top/insights/el-06-season-la38-11d-safety-margin-4-cases"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_el_5389_e2_low_voltage_apparatus_05_074_el_5389",
+      "name_source": "generated from id + slug",
+      "calculator_id": "EL-5389",
+      "slug": "e2-low_voltage_apparatus-05-074--el-5389",
+      "site_url": "https://www.supercalculator.top/calc/e2-low_voltage_apparatus-05-074--el-5389",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "operating_voltage": {
+            "type": "number",
+            "description": "operating_voltage (V)",
+            "default": 24
+          },
+          "operating_voltage_unit": {
+            "type": "string",
+            "enum": [
+              "V",
+              "kV",
+              "mV"
+            ],
+            "default": "V"
+          },
+          "rated_operational_current": {
+            "type": "number",
+            "description": "rated_operational_current (A)",
+            "default": 3
+          },
+          "rated_operational_current_unit": {
+            "type": "string",
+            "enum": [
+              "A",
+              "mA",
+              "kA"
+            ],
+            "default": "A"
+          },
+          "rated_thermal_current": {
+            "type": "number",
+            "description": "rated_thermal_current (A)",
+            "default": 10
+          },
+          "rated_thermal_current_unit": {
+            "type": "string",
+            "enum": [
+              "A",
+              "mA"
+            ],
+            "default": "A"
+          },
+          "load_current": {
+            "type": "number",
+            "description": "load_current (A)",
+            "default": 0.8
+          },
+          "load_current_unit": {
+            "type": "string",
+            "enum": [
+              "A",
+              "mA"
+            ],
+            "default": "A"
+          },
+          "lamp_power": {
+            "type": "number",
+            "description": "lamp_power (W)",
+            "default": 1.2
+          },
+          "lamp_power_unit": {
+            "type": "string",
+            "enum": [
+              "W",
+              "mW",
+              "kW"
+            ],
+            "default": "W"
+          },
+          "lamp_voltage": {
+            "type": "number",
+            "description": "lamp_voltage (V)",
+            "default": 24
+          },
+          "lamp_voltage_unit": {
+            "type": "string",
+            "enum": [
+              "V",
+              "mV"
+            ],
+            "default": "V"
+          },
+          "lamp_count": {
+            "type": "number",
+            "description": "lamp_count (1)",
+            "default": 1
+          },
+          "lamp_count_unit": {
+            "type": "string",
+            "enum": [
+              "1"
+            ],
+            "default": "1"
+          },
+          "contact_resistance": {
+            "type": "number",
+            "description": "contact_resistance (mΩ)",
+            "default": 50
+          },
+          "contact_resistance_unit": {
+            "type": "string",
+            "enum": [
+              "mΩ",
+              "Ω",
+              "kΩ"
+            ],
+            "default": "mΩ"
+          },
+          "conductor_cross_section": {
+            "type": "number",
+            "description": "conductor_cross_section (mm²)",
+            "default": 1
+          },
+          "conductor_cross_section_unit": {
+            "type": "string",
+            "enum": [
+              "mm²",
+              "cm²",
+              "in²"
+            ],
+            "default": "mm²"
+          },
+          "conductor_length": {
+            "type": "number",
+            "description": "conductor_length (m)",
+            "default": 20
+          },
+          "conductor_length_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "ft",
+              "mm",
+              "in"
+            ],
+            "default": "m"
+          },
+          "ambient_temperature": {
+            "type": "number",
+            "description": "ambient_temperature (°C)",
+            "default": 40
+          },
+          "ambient_temperature_unit": {
+            "type": "string",
+            "enum": [
+              "°C"
+            ],
+            "default": "°C"
+          },
+          "rated_electrical_life": {
+            "type": "number",
+            "description": "rated_electrical_life (万次)",
+            "default": 100
+          },
+          "rated_electrical_life_unit": {
+            "type": "string",
+            "enum": [
+              "万次",
+              "次"
+            ],
+            "default": "万次"
+          },
+          "required_operations": {
+            "type": "number",
+            "description": "required_operations (万次)",
+            "default": 60
+          },
+          "required_operations_unit": {
+            "type": "string",
+            "enum": [
+              "万次",
+              "次"
+            ],
+            "default": "万次"
+          },
+          "operation_frequency": {
+            "type": "number",
+            "description": "operation_frequency (次/h)",
+            "default": 300
+          },
+          "operation_frequency_unit": {
+            "type": "string",
+            "enum": [
+              "次/h"
+            ],
+            "default": "次/h"
+          },
+          "ip_rating": {
+            "type": "string",
+            "description": "ip_rating (-)",
+            "enum": [
+              "IP40",
+              "IP54",
+              "IP65",
+              "IP67"
+            ],
+            "default": "IP65"
+          },
+          "utilization_category": {
+            "type": "string",
+            "description": "utilization_category (-)",
+            "enum": [
+              "AC-15",
+              "AC-14",
+              "DC-13",
+              "DC-12"
+            ],
+            "default": "AC-15"
+          },
+          "environment_class": {
+            "type": "string",
+            "description": "environment_class (-)",
+            "enum": [
+              "dry_indoor",
+              "dusty",
+              "wet",
+              "corrosive"
+            ],
+            "default": "dry_indoor"
+          }
+        },
+        "required": [
+          "operating_voltage",
+          "rated_operational_current",
+          "rated_thermal_current",
+          "load_current",
+          "lamp_power",
+          "lamp_voltage",
+          "lamp_count",
+          "contact_resistance",
+          "conductor_cross_section",
+          "conductor_length",
+          "ambient_temperature",
+          "rated_electrical_life",
+          "required_operations",
+          "operation_frequency",
+          "ip_rating",
+          "utilization_category",
+          "environment_class"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "lamp_current_a": {
+            "type": "number",
+            "description": "lamp_current_a (A)"
+          },
+          "total_load_current_a": {
+            "type": "number",
+            "description": "total_load_current_a (A)"
+          },
+          "current_load_factor": {
+            "type": "number",
+            "description": "current_load_factor (1)"
+          },
+          "contact_power_w": {
+            "type": "number",
+            "description": "contact_power_w (W)"
+          },
+          "terminal_temp_rise_k": {
+            "type": "number",
+            "description": "terminal_temp_rise_k (K)"
+          },
+          "terminal_temperature_c": {
+            "type": "number",
+            "description": "terminal_temperature_c (°C)"
+          },
+          "voltage_drop_v": {
+            "type": "number",
+            "description": "voltage_drop_v (V)"
+          },
+          "voltage_drop_percent": {
+            "type": "number",
+            "description": "voltage_drop_percent (%)"
+          },
+          "derated_electrical_life_10k": {
+            "type": "number",
+            "description": "derated_electrical_life_10k (万次)"
+          },
+          "life_margin_ratio": {
+            "type": "number",
+            "description": "life_margin_ratio (1)"
+          },
+          "ip_adequacy_index": {
+            "type": "number",
+            "description": "ip_adequacy_index (1)"
+          },
+          "overall_safety_margin": {
+            "type": "number",
+            "description": "overall_safety_margin (1)"
+          }
+        }
+      },
+      "source": "src/e2-low_voltage_apparatus-05-074--el-5389.js"
+    },
+    {
+      "name": "calc_el_1218_el_06_028_el_1218",
+      "name_source": "generated from id + slug",
+      "calculator_id": "EL-1218",
+      "slug": "el-06-028--el-1218",
+      "site_url": "https://www.supercalculator.top/calc/el-06-028--el-1218",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "detector_count": {
+            "type": "number",
+            "description": "detector_count (只)",
+            "default": 80
+          },
+          "detector_count_unit": {
+            "type": "string",
+            "enum": [
+              "只",
+              "pcs"
+            ],
+            "default": "只"
+          },
+          "detector_current": {
+            "type": "number",
+            "description": "detector_current (mA)",
+            "default": 0.5
+          },
+          "detector_current_unit": {
+            "type": "string",
+            "enum": [
+              "mA",
+              "A",
+              "μA"
+            ],
+            "default": "mA"
+          },
+          "utilization_factor": {
+            "type": "number",
+            "description": "utilization_factor (empty)",
+            "default": 0.8
+          },
+          "utilization_factor_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "margin_factor": {
+            "type": "number",
+            "description": "margin_factor (empty)",
+            "default": 1.2
+          },
+          "margin_factor_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "loop_rated_current": {
+            "type": "number",
+            "description": "loop_rated_current (mA)",
+            "default": 500
+          },
+          "loop_rated_current_unit": {
+            "type": "string",
+            "enum": [
+              "mA",
+              "A"
+            ],
+            "default": "mA"
+          },
+          "loop_voltage": {
+            "type": "number",
+            "description": "loop_voltage (V)",
+            "default": 24
+          },
+          "loop_voltage_unit": {
+            "type": "string",
+            "enum": [
+              "V",
+              "mV",
+              "kV"
+            ],
+            "default": "V"
+          },
+          "protected_area": {
+            "type": "number",
+            "description": "protected_area (m²)",
+            "default": 500
+          },
+          "protected_area_unit": {
+            "type": "string",
+            "enum": [
+              "m²",
+              "ft²",
+              "cm²"
+            ],
+            "default": "m²"
+          }
+        },
+        "required": [
+          "detector_count",
+          "detector_current",
+          "utilization_factor",
+          "margin_factor",
+          "loop_rated_current",
+          "loop_voltage",
+          "protected_area"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "loop_load_current": {
+            "type": "number",
+            "description": "loop_load_current (mA)"
+          },
+          "load_ratio": {
+            "type": "number",
+            "description": "load_ratio (%)"
+          },
+          "loop_power": {
+            "type": "number",
+            "description": "loop_power (W)"
+          },
+          "lpd": {
+            "type": "number",
+            "description": "lpd (W/m²)"
+          },
+          "current_density": {
+            "type": "number",
+            "description": "current_density (mA/m²)"
+          },
+          "max_detectors": {
+            "type": "number",
+            "description": "max_detectors (只)"
+          },
+          "spare_capacity": {
+            "type": "number",
+            "description": "spare_capacity (只)"
+          }
+        }
+      },
+      "source": "src/el-06-028--el-1218.js"
+    }
+  ]
+}
